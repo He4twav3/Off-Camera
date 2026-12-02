@@ -22,8 +22,8 @@ import { campaignHold } from "@/lib/campaign-holds";
 import { YourPosts } from "@/components/tracking/YourPosts";
 import { postReviews, reviewedOf } from "@/lib/post-review";
 import { ensureCampaignPreset } from "@/lib/apply-campaign-presets";
-import { programFor } from "@/lib/affiliate-programs";
-import { AffiliateSection } from "@/components/app/AffiliateSection";
+import { openProgramFor, programFor } from "@/lib/affiliate-programs";
+import { AffiliateSection, OpenAffiliateSection } from "@/components/app/AffiliateSection";
 import { creditProgramFor } from "@/lib/tool-credits";
 import { requestFor } from "@/lib/tool-credits-store";
 import { CreditsSection } from "@/components/app/CreditsSection";
@@ -376,6 +376,7 @@ export default async function JobDetailPage(props: {
 
   // A brand with an affiliate program shows it under the pay; the code itself is in Affiliates.
   const program = programFor(job);
+  const openProgram = openProgramFor(job);
   // A brand that tops up creators' accounts by hand: creators on the campaign give their account email here.
   const credits = creditProgramFor(job);
   const creditRequest = credits && assignment && applicant ? await requestFor(credits.key, applicant.id) : null;
@@ -386,9 +387,10 @@ export default async function JobDetailPage(props: {
       terms={terms}
       postTerms={postTerms}
       affiliate={
-        program || credits ? (
+        program || openProgram || credits ? (
           <>
             {program && <AffiliateSection program={program} joined={Boolean(assignment)} />}
+            {openProgram && <OpenAffiliateSection program={openProgram} joined={Boolean(assignment)} />}
             {credits && <CreditsSection program={credits} jobId={job.id} joined={Boolean(assignment)} request={creditRequest} defaultEmail={applicant?.email ?? ""} />}
           </>
         ) : null

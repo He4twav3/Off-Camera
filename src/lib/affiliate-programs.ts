@@ -1,4 +1,4 @@
-import { MEPERSONA } from "@/lib/campaign-presets";
+import { GETIMG, MEPERSONA } from "@/lib/campaign-presets";
 import { parseCsv } from "@/lib/wise-batch";
 
 /**
@@ -90,6 +90,49 @@ export const MEPERSONA_PARTNERS: AffiliateProgram = {
 };
 
 export const AFFILIATE_PROGRAMS: AffiliateProgram[] = [MEPERSONA_PARTNERS];
+
+/**
+ * An open affiliate program: the creator signs up themselves on the brand's own partner site (no private code from us),
+ * and the brand pays the commission directly on its platform. We only show how to join.
+ */
+export type OpenAffiliateProgram = {
+  key: string;
+  brand: string;
+  matches: (job: { title: string; about: string | null }) => boolean;
+  perks: string[];
+  signupUrl: string;
+  signupLabel: string;
+  steps: string[];
+  goodToKnow: string[];
+};
+
+export const GETIMG_PARTNERS: OpenAffiliateProgram = {
+  key: "getimg",
+  brand: "getimg.ai",
+  matches: GETIMG.matches,
+  perks: [
+    "Earn up to 30% commission on subscriptions through your own link.",
+    "getimg.ai pays your commission directly, on its own partner platform. It is separate from your per-video pay from us.",
+  ],
+  signupUrl: "https://partners.dub.co/getimg-ai",
+  signupLabel: "partners.dub.co/getimg-ai",
+  steps: [
+    "Go to partners.dub.co/getimg-ai",
+    "Sign up as a partner with your email.",
+    "Get your own link and put it in your bio, caption or video description.",
+    "Tell us once you've signed up, by replying to our email, so we can note it on our side.",
+  ],
+  goodToKnow: [
+    "Your commission is paid by getimg.ai on its partner platform, not by us.",
+    "Mark each paid post as a paid partnership (#ad or the platform's paid-partnership label).",
+  ],
+};
+
+export const OPEN_PROGRAMS: OpenAffiliateProgram[] = [GETIMG_PARTNERS];
+
+export function openProgramFor(job: { title: string; about: string | null }): OpenAffiliateProgram | null {
+  return OPEN_PROGRAMS.find((p) => p.matches(job)) ?? null;
+}
 
 export function programFor(job: { title: string; about: string | null }): AffiliateProgram | null {
   return AFFILIATE_PROGRAMS.find((p) => p.matches(job)) ?? null;
