@@ -54,8 +54,10 @@ export default async function AdminCreatorPage(props: { params: Promise<{ id: st
             {cr.email}
             <CopyButton value={cr.email} />
           </span>
-          {c.terms?.contract && (
+          {c.terms?.contract ? (
             <span>{accepted ? `Agreed to the contract on ${formatDate(accepted.accepted_at)}` : "Contract agreement not recorded"}</span>
+          ) : (
+            <span>{accepted ? `Agreed to the creator agreement on ${formatDate(accepted.accepted_at)}` : "Creator agreement not agreed yet"}</span>
           )}
         </p>
       </header>

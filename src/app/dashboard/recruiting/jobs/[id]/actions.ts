@@ -13,6 +13,7 @@ import { parseDriveLink } from "@/lib/drive-link";
 import { pickVideoIds } from "@/lib/creator-videos";
 import { parsePostTerms } from "@/lib/post-terms";
 import { contractStatus } from "@/lib/contract";
+import { CREATOR_AGREEMENT_VERSION } from "@/lib/creator-agreement";
 import { campaignHold } from "@/lib/campaign-holds";
 
 export interface ApplyState {
@@ -356,4 +357,46 @@ export async function agreeToContractAction(_prev: ApplyState, formData: FormDat
   revalidatePath(`/dashboard/recruiting/jobs/${assignment.job_id}`);
   revalidatePath("/admin", "layout");
   return { success: "Thanks, you agreed to the contract." };
+}
+
+/**
+ * A creator on a campaign agrees to OnCameraUGC's creator agreement for it (the text is in lib/creator-agreement).
+ * Recorded in the same table as the brand contract, with the agreement's version in contract_agreed_at. Only used when
+ * the brand has no signed contract on the campaign. Proved first by reading the assignment as them (RLS).
+ */
+export async function agreeToCreatorAgreementAction(_prev: ApplyState, formData: FormData): Promise<ApplyState> {
+  const parsed = agreeSchema.safeParse({ assignment_id: formData.get("assignment_id") });
+  if (!parsed.success) return { error: "Something was off. Try again." };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "You need to be logged in." };
+
+  const { data: assignment } = await supabase
+    .from("assignments")
+    .select("id, job_id, applicant_id")
+    .eq("id", parsed.data.assignment_id)
+    .maybeSingle();
+  if (!assignment) return { error: "We couldn't find your place on that campaign." };
+
+  const admin = createAdminClient();
+  const { error } = await (admin as unknown as { from: (n: string) => ReturnType<typeof admin.from> })
+    .from("contract_acceptances")
+    .upsert(
+      {
+        assignment_id: assignment.id,
+        job_id: assignment.job_id,
+        applicant_id: assignment.applicant_id,
+        accepted_at: new Date().toISOString(),
+        contract_agreed_at: CREATOR_AGREEMENT_VERSION,
+      } as never,
+      { onConflict: "assignment_id" },
+    );
+  if (error) return { error: "We couldn't save that yet. Please try again later." };
+
+  revalidatePath(`/dashboard/recruiting/jobs/${assignment.job_id}`);
+  revalidatePath("/admin", "layout");
+  return { success: "Thanks, you agreed." };
 }

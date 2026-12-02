@@ -15,6 +15,8 @@ import { formatDate } from "@/lib/utils";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { contractSections, contractStatus } from "@/lib/contract";
 import { ContractReader } from "@/components/app/ContractReader";
+import { CreatorAgreement } from "@/components/app/CreatorAgreement";
+import { CREATOR_AGREEMENT_VERSION, creatorAgreementSections } from "@/lib/creator-agreement";
 import { campaignHold } from "@/lib/campaign-holds";
 import { YourPosts } from "@/components/tracking/YourPosts";
 import { postReviews, reviewedOf } from "@/lib/post-review";
@@ -182,6 +184,29 @@ export default async function JobDetailPage(props: {
           }
           sections={contractSections({ campaign: job.title, agency: "OnCamera", terms: postTerms, brand: postTerms.contract })}
         />
+        </>
+      );
+    }
+    // No brand contract signed: the creator agrees to OnCameraUGC's own agreement for this campaign instead.
+    if (!(postTerms.contract && contractStatus(postTerms) === "signed")) {
+      const { data: agreed, error: agreedError } = await (
+        createAdminClient() as unknown as {
+          from: (n: string) => { select: (c: string) => { eq: (k: string, v: string) => { maybeSingle: () => Promise<{ data: { accepted_at: string; contract_agreed_at: string | null } | null; error: unknown }> } } };
+        }
+      )
+        .from("contract_acceptances")
+        .select("accepted_at, contract_agreed_at")
+        .eq("assignment_id", assignment.id)
+        .maybeSingle();
+      below = (
+        <>
+          {yourPosts}
+          <CreatorAgreement
+            assignmentId={assignment.id}
+            sections={creatorAgreementSections({ campaign: job.title, ratePerVideo: postTerms.basePerPost })}
+            agreedAt={agreed && agreed.contract_agreed_at === CREATOR_AGREEMENT_VERSION ? agreed.accepted_at : null}
+            canAgree={!agreedError}
+          />
         </>
       );
     }
