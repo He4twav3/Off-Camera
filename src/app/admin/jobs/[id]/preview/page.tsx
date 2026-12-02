@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { CampaignView } from "@/components/app/CampaignView";
+import { YourDeal } from "@/components/app/YourDeal";
+import { creatorAgreementSections } from "@/lib/creator-agreement";
 import { readCampaignGuide } from "@/lib/campaign-guide-store";
 import { requireAdminMfa } from "@/lib/admin-mfa";
 import { createClient } from "@/lib/supabase/server";
@@ -24,6 +26,15 @@ export default async function AdminCampaignPreviewPage(props: { params: Promise<
   const postTerms = parsePostTerms(job.post_terms);
   const hold = job.status === "open" ? campaignHold(job) : null;
   const guide = await readCampaignGuide(job);
+  // A creator on the campaign also sees "Your deal" and their agreement. Shown here with the first creator's numbers.
+  const sample = postTerms?.rates ? Object.values(postTerms.rates)[0] : undefined;
+  const sampleRate = sample?.basePerPost ?? postTerms?.basePerPost ?? 0;
+  const sampleMax = sample?.maxVideos;
+  const dealCommission = /mepersona/i.test(job.title)
+    ? "30% of subscription revenue through your personal link for months 1 to 12, 20% for months 13 to 24 and 10% for months 25 to 36, paid to you directly by MePersona."
+    : /getimg/i.test(job.title)
+      ? "Up to 30% affiliate commission on subscriptions through your link, paid to you directly by getimg.ai on its own platform."
+      : null;
 
   return (
     <>
@@ -47,6 +58,36 @@ export default async function AdminCampaignPreviewPage(props: { params: Promise<
         }
         back={{ href: `/admin/jobs/${id}`, label: "← Campaign" }}
       />
+      {postTerms && (
+        <div className="mx-auto max-w-3xl px-4 pb-12 sm:px-6">
+          <p className="mt-10 rounded-md bg-primary/10 px-3 py-2 text-sm font-semibold text-foreground">
+            Admin preview: once a creator is on this campaign they also see the two blocks below, with their own numbers (here: the first creator&rsquo;s).
+          </p>
+          <YourDeal
+            campaign={job.title}
+            ratePerVideo={sampleRate}
+            maxVideos={sampleMax}
+            platforms={postTerms.platforms}
+            keepPublicDays={postTerms.keepPublicDays}
+            commission={dealCommission}
+          />
+          <section className="mt-8 rounded-xl border border-border/70 bg-card px-4 py-3 sm:px-5 sm:py-4">
+            <h2 className="font-heading text-base font-semibold text-foreground">Your agreement for this campaign</h2>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+              {creatorAgreementSections({ campaign: job.title, ratePerVideo: sampleRate, maxVideos: sampleMax }).map((sec) => (
+                <div key={sec.heading}>
+                  <p className="font-semibold text-foreground">{sec.heading}</p>
+                  {sec.lines.map((l) => (
+                    <p key={l} className="mt-1">
+                      {l}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
     </>
   );
 }
