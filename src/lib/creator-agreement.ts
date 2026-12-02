@@ -23,7 +23,7 @@ function commissionLines(campaign: string): string[] {
   return [];
 }
 
-export function creatorAgreementSections(input: { campaign: string; ratePerVideo: number }): ContractSection[] {
+export function creatorAgreementSections(input: { campaign: string; ratePerVideo: number; maxVideos?: number }): ContractSection[] {
   const rate = input.ratePerVideo > 0 ? `${usd(input.ratePerVideo)} per video` : "the rate we agreed with you";
   return [
     {
@@ -35,7 +35,7 @@ export function creatorAgreementSections(input: { campaign: string; ratePerVideo
     {
       heading: `2. This campaign: ${input.campaign}`,
       lines: [
-        `Pay: ${rate}. The number of videos is the maximum stated in the offer we sent you ("up to N videos"). A maximum is not a promise that we will use all of them.`,
+        `Pay: ${rate}${input.maxVideos ? `, for up to ${input.maxVideos} videos` : ""}. ${input.maxVideos ? "That is a maximum" : 'The number of videos is the maximum stated in the offer we sent you ("up to N videos"). A maximum'} is not a promise that we will use all of them.`,
         "You post on your own accounts, on the platforms named on the campaign page.",
         ...commissionLines(input.campaign),
         "We do not promise any number of views, sign-ups or earnings.",

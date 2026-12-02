@@ -98,7 +98,8 @@ export const MEPERSONA: CampaignPreset = {
 
 export const GETIMG: CampaignPreset = {
   key: "getimg",
-  version: 5,
+  version: 6,
+  // 2026-12-02 (v6): pay is by the end of 30 days after posting (not monthly), and each creator's deal is in a "Your deal" box.
   // 2026-11-27 (v5): the owner asked to take the pay format off the campaign and run it like MePersona: pay agreed
   // with each creator (set in Admin, with an optional CPM), and creators apply with a sample video.
   // 2026-11-06: the owner set new pay ($10 a video, $3 CPM from 1K to 100K, rewards up to $750 a video, 7 videos a
@@ -107,7 +108,7 @@ export const GETIMG: CampaignPreset = {
   // AI video and image generator niche (no-yapping, wait-for-it, one photo to commercial, recreate, reaction + demo).
   // 2026-11-06 (v4): the owner wants every example and script to show a product demo, not just the result
   // (no-yapping split screen, reaction hook + demo, as in the Eromify and Amboras campaigns).
-  requested: { version: 5, parts: ["description", "guide", "pay", "sample"] },
+  requested: { version: 6, parts: ["description", "guide"] },
   label: "Getimg",
   matches: (job) => job.title.trim().toLowerCase().startsWith("getimg"),
   about:
@@ -122,8 +123,8 @@ export const GETIMG: CampaignPreset = {
     "## Use Getimg before you film",
     "Make a few things first, so you know what to show.",
     "## How you get paid",
-    "- Your pay is agreed with you directly, and shows on this page once it's set",
-    "- Paid monthly through Wise",
+    "- Your pay and number of videos are agreed with you directly, and shown in the \"Your deal\" box on this page once you are on the campaign",
+    "- Each video is paid by the end of 30 days after you post it, through Wise",
     "- Keep each post public for 90 days",
     "### Hooks you can use",
     '- "Making a $5,000 product ad in 67 seconds no yapping (watch me cook)"',
@@ -163,8 +164,8 @@ export const GETIMG: CampaignPreset = {
     "**You have full creative freedom.** The scripts are a starting point, not a rule. Bring your own innovative video ideas, new formats and your own style. If it shows what Getimg can make and it works, it's welcome.",
     "",
     "## How you get paid",
-    "- Your pay is agreed with you directly, and shows on this campaign once it's set for you.",
-    "- Paid monthly through Wise.",
+    "- Your pay and number of videos are agreed with you directly, and shown in the \"Your deal\" box on this campaign once you are on it.",
+    "- Each video is paid by the end of 30 days after you post it, through Wise.",
     "- Keep each post public for 90 days.",
   ].join("\n"),
   scripts: [

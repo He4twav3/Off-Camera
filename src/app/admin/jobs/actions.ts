@@ -317,7 +317,7 @@ export async function saveCreatorRatesAction(_prev: PayTermsState, formData: For
   if (!terms) return { error: "This campaign has no pay terms to change." };
   const onCampaign = new Set((assignments ?? []).map((a) => a.id));
 
-  const rates: Record<string, { basePerPost: number; cpm?: number }> = { ...(terms.rates ?? {}) };
+  const rates: Record<string, { basePerPost: number; cpm?: number; maxVideos?: number }> = { ...(terms.rates ?? {}) };
   for (const assignmentId of onCampaign) {
     // Only the creators the form listed: anyone it didn't keeps what is saved.
     if (!formData.has(`rate_${assignmentId}`)) continue;
@@ -332,7 +332,10 @@ export async function saveCreatorRatesAction(_prev: PayTermsState, formData: For
     if (!Number.isFinite(amount) || amount < 0 || amount > 100_000) return { error: "Each rate must be an amount per video, like 50." };
     const cpm = Math.round(Number(perThousand || 0) * 100) / 100;
     if (!Number.isFinite(cpm) || cpm < 0 || cpm > 1000) return { error: "Each CPM must be an amount per 1,000 views, like 1.50." };
-    rates[assignmentId] = { basePerPost: Math.round(amount * 100) / 100, ...(cpm > 0 ? { cpm } : {}) };
+    const maxRaw = read("max");
+    const maxVideos = maxRaw ? Math.round(Number(maxRaw)) : 0;
+    if (maxRaw && (!Number.isFinite(maxVideos) || maxVideos < 1 || maxVideos > 1000)) return { error: "Max videos must be a whole number, like 5." };
+    rates[assignmentId] = { basePerPost: Math.round(amount * 100) / 100, ...(cpm > 0 ? { cpm } : {}), ...(maxVideos > 0 ? { maxVideos } : {}) };
   }
 
   const next = postTermsSchema.safeParse({

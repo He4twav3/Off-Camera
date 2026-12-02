@@ -16,6 +16,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { contractSections, contractStatus } from "@/lib/contract";
 import { ContractReader } from "@/components/app/ContractReader";
 import { CreatorAgreement } from "@/components/app/CreatorAgreement";
+import { YourDeal } from "@/components/app/YourDeal";
 import { CREATOR_AGREEMENT_VERSION, creatorAgreementSections } from "@/lib/creator-agreement";
 import { campaignHold } from "@/lib/campaign-holds";
 import { YourPosts } from "@/components/tracking/YourPosts";
@@ -157,7 +158,27 @@ export default async function JobDetailPage(props: {
         }))}
       />
     );
-    below = yourPosts;
+    const dealCommission = /mepersona/i.test(job.title)
+      ? "30% of subscription revenue through your personal link for months 1 to 12, 20% for months 13 to 24 and 10% for months 25 to 36, paid to you directly by MePersona."
+      : /getimg/i.test(job.title)
+        ? "Up to 30% affiliate commission on subscriptions through your link, paid to you directly by getimg.ai on its own platform."
+        : null;
+    const yourDeal = (
+      <YourDeal
+        campaign={job.title}
+        ratePerVideo={postTerms.basePerPost}
+        maxVideos={postTerms.maxVideos}
+        platforms={postTerms.platforms}
+        keepPublicDays={postTerms.keepPublicDays}
+        commission={dealCommission}
+      />
+    );
+    below = (
+      <>
+        {yourDeal}
+        {yourPosts}
+      </>
+    );
     // Once you're on a campaign whose brand has signed its contract, you can read all of it here.
     if (postTerms.contract && contractStatus(postTerms) === "signed") {
       const { data: accepted, error: acceptError } = await (
@@ -171,6 +192,7 @@ export default async function JobDetailPage(props: {
         .maybeSingle();
       below = (
         <>
+        {yourDeal}
         {yourPosts}
         <ContractReader
           brand={postTerms.contract.legalName}
@@ -200,10 +222,11 @@ export default async function JobDetailPage(props: {
         .maybeSingle();
       below = (
         <>
+          {yourDeal}
           {yourPosts}
           <CreatorAgreement
             assignmentId={assignment.id}
-            sections={creatorAgreementSections({ campaign: job.title, ratePerVideo: postTerms.basePerPost })}
+            sections={creatorAgreementSections({ campaign: job.title, ratePerVideo: postTerms.basePerPost, maxVideos: postTerms.maxVideos })}
             agreedAt={agreed && agreed.contract_agreed_at === CREATOR_AGREEMENT_VERSION ? agreed.accepted_at : null}
             canAgree={!agreedError}
           />

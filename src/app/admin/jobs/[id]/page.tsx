@@ -145,6 +145,7 @@ export default async function AdminCampaignPage(props: { params: Promise<{ id: s
               name: cr.name,
               rate: c.terms?.rates?.[cr.assignmentId]?.basePerPost ?? null,
               cpm: c.terms?.rates?.[cr.assignmentId]?.cpm ?? null,
+              maxVideos: c.terms?.rates?.[cr.assignmentId]?.maxVideos ?? null,
             }))}
           />
         </section>

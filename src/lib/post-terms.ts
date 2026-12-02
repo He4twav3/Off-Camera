@@ -120,8 +120,10 @@ export const postTermsSchema = z.object({
    * and optionally a CPM (dollars per 1,000 views) on top.
    */
   rates: z
-    .record(z.string(), z.object({ basePerPost: z.number().min(0).max(100_000), cpm: z.number().positive().max(1000).optional() }))
+    .record(z.string(), z.object({ basePerPost: z.number().min(0).max(100_000), cpm: z.number().positive().max(1000).optional(), maxVideos: z.number().int().min(1).max(1000).optional() }))
     .optional(),
+  /** A creator's own maximum number of videos on a campaign with `agreedPerCreator` (set by termsFor from `rates`). */
+  maxVideos: z.number().int().min(1).max(1000).optional(),
 });
 
 export type PostTerms = z.infer<typeof postTermsSchema>;
@@ -155,6 +157,7 @@ export function termsFor(terms: PostTerms | null, assignmentId?: string | null):
   return {
     ...terms,
     basePerPost: rate?.basePerPost ?? 0,
+    maxVideos: rate?.maxVideos,
     milestones: [],
     cpm: rate?.cpm ? [{ from: 0, rate: rate.cpm }] : undefined,
     cpmCap: undefined,

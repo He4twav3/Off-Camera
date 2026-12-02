@@ -26,7 +26,7 @@ export function CreatorRatesForm({
 }: {
   jobId: string;
   agreed: boolean;
-  creators: { assignmentId: string; name: string; rate: number | null; cpm: number | null }[];
+  creators: { assignmentId: string; name: string; rate: number | null; cpm: number | null; maxVideos?: number | null }[];
 }) {
   const [state, action] = useActionState<PayTermsState, FormData>(saveCreatorRatesAction, {});
   return (
@@ -69,6 +69,17 @@ export function CreatorRatesForm({
                 defaultValue={c.cpm ?? ""}
                 placeholder="CPM (optional)"
                 className="w-36"
+              />
+              <Input
+                name={`max_${c.assignmentId}`}
+                aria-label={`Max videos for ${c.name}`}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                step="1"
+                defaultValue={c.maxVideos ?? ""}
+                placeholder="Max videos"
+                className="w-28"
               />
             </div>
           ))}
