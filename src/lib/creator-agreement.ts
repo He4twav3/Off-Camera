@@ -55,7 +55,7 @@ export function creatorAgreementSections(input: { campaign: string; ratePerVideo
     {
       heading: "4. Payment",
       lines: [
-        "Each video is paid by the end of 30 days after you post it. Each video has its own 30-day clock, starting the day it goes live. A video is paid once it is live and verified (link submitted on the campaign page, accounts verified).",
+        "You are paid every 30 days, for the videos you posted in that period. A video is paid once it is live and verified (link submitted on the campaign page, accounts verified).",
         "The brand funds the payment. We pay you when the brand pays us. If the brand pays late, you are paid when we receive the money, and we will tell you.",
         "Your earnings appear on the platform. You withdraw them by requesting a withdrawal with a payout email; Wise collects your bank details, and we never store them. Withdrawals can be held briefly for security checks.",
         "You are responsible for tax on what you earn and for giving us the details we need to pay you.",

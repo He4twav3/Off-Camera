@@ -33,7 +33,7 @@ export function YourDeal({
     ...(commission ? ([["Commission", commission]] as [string, string][]) : []),
     [
       "When you are paid",
-      "Each video is paid by the end of 30 days after you post it, once it is live and verified. The brand funds it and we pay you when the brand pays us.",
+      "You are paid every 30 days, for the videos you posted in that period, once they are live and verified. The brand funds it and we pay you when the brand pays us.",
     ],
     [
       "How you get it",
