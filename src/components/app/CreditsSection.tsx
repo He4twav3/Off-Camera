@@ -33,7 +33,7 @@ export function CreditsSection({
         Creators on this campaign get free {program.brand} credits, so you can show the tool working in your videos.
       </p>
       {!joined ? (
-        <p className="mt-2 text-sm text-muted-foreground">You can sign up for your credits once you&apos;re on the campaign.</p>
+        <p className="mt-2 text-sm text-muted-foreground">You can sign up for your credits once you&apos;ve applied.</p>
       ) : !request ? (
         <>
           <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-muted-foreground">

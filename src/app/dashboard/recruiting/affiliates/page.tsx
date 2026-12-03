@@ -32,9 +32,11 @@ export default async function AffiliatesPage() {
   })).filter((p) => p.job);
 
   const results = await Promise.all(mine.map((p) => codeFor(p.program, applicant)));
+  const { data: applications } = await supabase.from("applications").select("status, jobs(id, title, about)").eq("applicant_id", applicant.id);
+  const appliedJobs = (applications ?? []).filter((a) => a.status !== "withdrawn" && a.status !== "declined").map((a) => a.jobs);
   const openMine = OPEN_PROGRAMS.map((program) => ({
     program,
-    job: (assignments ?? []).map((a) => a.jobs).find((j) => j && program.matches(j)) ?? null,
+    job: [...(assignments ?? []).map((a) => a.jobs), ...appliedJobs].find((j) => j && program.matches(j)) ?? null,
   })).filter((p) => p.job);
 
   return (

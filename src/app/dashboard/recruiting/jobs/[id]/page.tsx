@@ -379,7 +379,9 @@ export default async function JobDetailPage(props: {
   const openProgram = openProgramFor(job);
   // A brand that tops up creators' accounts by hand: creators on the campaign give their account email here.
   const credits = creditProgramFor(job);
-  const creditRequest = credits && assignment && applicant ? await requestFor(credits.key, applicant.id) : null;
+  // Someone who has applied (and isn't declined or withdrawn) can already sign up for credits and the affiliate program.
+  const applied = Boolean(assignment) || Boolean(application && application.status !== "withdrawn" && application.status !== "declined");
+  const creditRequest = credits && applied && applicant ? await requestFor(credits.key, applicant.id) : null;
 
   return (
     <CampaignView
@@ -390,8 +392,8 @@ export default async function JobDetailPage(props: {
         program || openProgram || credits ? (
           <>
             {program && <AffiliateSection program={program} joined={Boolean(assignment)} />}
-            {openProgram && <OpenAffiliateSection program={openProgram} joined={Boolean(assignment)} />}
-            {credits && <CreditsSection program={credits} jobId={job.id} joined={Boolean(assignment)} request={creditRequest} defaultEmail={applicant?.email ?? ""} />}
+            {openProgram && <OpenAffiliateSection program={openProgram} joined={applied} />}
+            {credits && <CreditsSection program={credits} jobId={job.id} joined={applied} request={creditRequest} defaultEmail={applicant?.email ?? ""} />}
           </>
         ) : null
       }

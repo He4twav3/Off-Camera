@@ -20,15 +20,25 @@ export async function saveCreditsEmailAction(_prev: CreditsState, formData: Form
 
   const jobId = String(formData.get("job") ?? "");
   const typed = String(formData.get("email") ?? "");
-  // Only a creator on the campaign (RLS: their own assignments) can ask for its credits.
+  // Only a creator on the campaign or one who has applied to it (RLS: their own rows) can ask for its credits.
   const { data: assignment } = await supabase
     .from("assignments")
     .select("id, jobs(id, title, about)")
     .eq("applicant_id", applicant.id)
     .eq("job_id", jobId)
     .maybeSingle();
-  const program = assignment?.jobs ? creditProgramFor(assignment.jobs) : null;
-  if (!program) return { error: "You can add this once you're on the campaign.", value: typed };
+  let job = assignment?.jobs ?? null;
+  if (!job) {
+    const { data: application } = await supabase
+      .from("applications")
+      .select("status, jobs(id, title, about)")
+      .eq("applicant_id", applicant.id)
+      .eq("job_id", jobId)
+      .maybeSingle();
+    if (application && application.status !== "withdrawn" && application.status !== "declined") job = application.jobs ?? null;
+  }
+  const program = job ? creditProgramFor(job) : null;
+  if (!program) return { error: "You can add this once you've applied to the campaign.", value: typed };
 
   const toolEmail = normalizeEmail(typed);
   if (!toolEmail) return { error: `Enter the email you signed up to ${program.brand} with.`, value: typed };

@@ -48,7 +48,7 @@ export function OpenAffiliateSection({ program, joined }: { program: OpenAffilia
           How to sign up
         </Button>
       ) : (
-        <p className="mt-2 text-sm text-muted-foreground">How to sign up is in Affiliates once you&apos;re on the campaign.</p>
+        <p className="mt-2 text-sm text-muted-foreground">How to sign up is in Affiliates once you&apos;ve applied.</p>
       )}
     </section>
   );
