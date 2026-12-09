@@ -20,16 +20,19 @@ export default async function AdminReviewPage() {
       "id, platform, url, views, state, author_verified, submitted_at, posted_at, assignments(applicants(name, handle), jobs(title, post_terms))",
     )
     .neq("state", "rejected")
-    .eq("author_verified", true)
     .order("submitted_at", { ascending: true });
 
   const review = await postReviews((rows ?? []).map((r) => r.id));
 
-  // Only posts on campaigns where OnCamera does the review, and not yet approved.
-  const queue = (rows ?? []).filter((r) => {
+  // Every post not yet approved, with a note when it is held for another reason (so none go missing).
+  const queue = (rows ?? []).filter((r) => !review.approved.has(r.id));
+  const noteFor = (r: (typeof queue)[number]) => {
+    const notes: string[] = [];
+    if (!r.author_verified) notes.push("Account not verified yet");
     const terms = parsePostTerms(r.assignments?.jobs?.post_terms);
-    return terms?.reviewer === "oncamera" && !review.approved.has(r.id);
-  });
+    if (terms?.reviewer === "brand") notes.push("The brand reviews this campaign");
+    return notes;
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-10">
@@ -63,6 +66,9 @@ export default async function AdminReviewPage() {
                   {r.assignments?.jobs?.title} · {PLATFORM_LABELS[r.platform]} · {Number(r.views).toLocaleString()} views ·
                   added {formatDate(r.submitted_at)}
                 </p>
+                {noteFor(r).length > 0 && (
+                  <p className="text-sm font-medium text-amber-600">{noteFor(r).join(" · ")}</p>
+                )}
                 <a
                   href={r.url}
                   target="_blank"
