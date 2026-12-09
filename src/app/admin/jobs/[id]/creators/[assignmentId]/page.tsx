@@ -114,8 +114,9 @@ export default async function AdminCreatorPage(props: { params: Promise<{ id: st
               <tr key={p.id}>
                 <Td>
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="font-medium text-primary hover:underline">
-                    {label(p.platform)}
+                    {label(p.platform)}: open the video
                   </a>
+                  <span className="mt-0.5 block max-w-xs truncate text-xs text-muted-foreground select-all">{p.url}</span>
                   {p.repost && <span className="ml-2 text-xs text-muted-foreground">repost</span>}
                 </Td>
                 <Td muted>{p.reviewed === false ? "Waiting for review" : p.state === "final" ? "Final" : "Counting"}</Td>
