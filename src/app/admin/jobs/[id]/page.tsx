@@ -15,6 +15,7 @@ import { getFeeBands } from "@/lib/campaign-fees";
 import { describeFee } from "@/lib/fee";
 import { AGREED_PAY, postTermsChips } from "@/lib/post-terms";
 import { PLATFORM_LABELS, formatCurrency, formatDate } from "@/lib/utils";
+import { remindReviewerAction } from "./review-actions";
 import { JobForm } from "../JobForm";
 import { CreatorRatesForm } from "./CreatorRatesForm";
 import { ConfirmDelete } from "@/components/admin/confirm-delete";
@@ -89,7 +90,15 @@ export default async function AdminCampaignPage(props: { params: Promise<{ id: s
                   <>
                     {" · "}
                     {c.terms.reviewer === "brand" ? (
-                      <span className="text-muted-foreground">{c.awaitingReview} waiting on the brand</span>
+                      <>
+                        <span className="text-muted-foreground">{c.awaitingReview} waiting on the brand</span>{" "}
+                        <form action={remindReviewerAction} className="inline">
+                          <input type="hidden" name="job_id" value={c.id} />
+                          <button type="submit" className="cursor-pointer font-semibold text-primary underline underline-offset-2">
+                            Email the brand to review
+                          </button>
+                        </form>
+                      </>
                     ) : (
                       <Link href="/admin/review" className="font-semibold text-primary underline underline-offset-2">
                         {c.awaitingReview} to review
