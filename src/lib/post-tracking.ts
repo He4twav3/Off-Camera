@@ -4,6 +4,7 @@ import { handleInLink, platformName, postIdentity } from "@/lib/post-key";
 import { judgePost } from "@/lib/post-reading";
 import { fetchPostReading } from "@/lib/post-reading-server";
 import { parsePostTerms, windowEnd } from "@/lib/post-terms";
+import { sendPostNeedsReviewEmail } from "@/lib/email/notifications";
 
 /**
  * Per-post tracking for campaigns paid per video (jobs.post_terms).
@@ -274,6 +275,7 @@ export async function refreshPost(
         last_error: null,
       })
       .eq("id", post.id);
+    await notifyReviewer(post.assignment_id, post.url, terms.reviewer);
     return;
   }
 
@@ -303,4 +305,36 @@ export async function refreshDuePosts(
     done++;
   }
   return { done, total: data?.length ?? 0 };
+}
+
+/** Tells the campaign's chosen reviewer (OnCamera or the brand) that a newly verified post waits for review. */
+async function notifyReviewer(
+  assignmentId: string,
+  postUrl: string,
+  reviewer: "oncamera" | "brand",
+): Promise<void> {
+  try {
+    const db = createAdminClient();
+    const { data: a } = await db
+      .from("assignments")
+      .select("applicants(name), jobs(title, brand_accounts(user_id, contact_name))")
+      .eq("id", assignmentId)
+      .maybeSingle();
+    const brand = a?.jobs?.brand_accounts;
+    let brandEmail: string | null = null;
+    if (reviewer === "brand" && brand?.user_id) {
+      brandEmail = (await db.auth.admin.getUserById(brand.user_id)).data.user?.email ?? null;
+    }
+    await sendPostNeedsReviewEmail({
+      reviewer,
+      creatorName: a?.applicants?.name ?? "A creator",
+      jobTitle: a?.jobs?.title ?? "your campaign",
+      postUrl,
+      assignmentId,
+      brandEmail,
+      brandContact: brand?.contact_name ?? null,
+    });
+  } catch {
+    // Never let a failed notice stop a post from counting.
+  }
 }

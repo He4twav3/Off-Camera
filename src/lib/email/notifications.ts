@@ -14,6 +14,7 @@ import { ApplicationReceivedEmail } from "@/emails/application-received-email";
 import { ApplicationAcceptedEmail } from "@/emails/application-accepted-email";
 import { ApplicationDeclinedEmail } from "@/emails/application-declined-email";
 import { PAYMENT_PROVIDERS, providerOfLink } from "@/lib/payment-links";
+import { PostNeedsReviewEmail } from "@/emails/post-needs-review-email";
 import { BrandMarkedPaidEmail, StatementIssuedBrandEmail, StatementIssuedCreatorEmail } from "@/emails/statement-emails";
 
 // Applicant-facing emails, now real React Email components (see src/emails/)
@@ -252,4 +253,36 @@ export async function sendBrandMarkedPaidEmail(args: {
     react: BrandMarkedPaidEmail({ name: args.name, jobTitle: args.jobTitle, amountLabel, methodLabel: args.method, paymentsUrl }),
     text: `The brand says it sent you ${amountLabel} for ${args.jobTitle} (${args.method}). Please check your account and confirm once it has arrived. If it hasn't, tell us on the same page: ${paymentsUrl}`,
   });
+}
+
+/**
+ * A post has just become verified and waits for review. Tells whoever the campaign names as its
+ * reviewer (jobs.post_terms.reviewer): the OnCamera admin inbox, or the brand's own sign-in email.
+ * Never throws: a failed email must not break counting the post.
+ */
+export async function sendPostNeedsReviewEmail(args: {
+  reviewer: "oncamera" | "brand";
+  creatorName: string;
+  jobTitle: string;
+  postUrl: string;
+  assignmentId: string;
+  brandEmail?: string | null;
+  brandContact?: string | null;
+}) {
+  try {
+    const baseUrl = await getBaseUrl();
+    const isBrand = args.reviewer === "brand";
+    const to = isBrand ? args.brandEmail : process.env.ADMIN_NOTIFY_EMAIL;
+    if (!to) return { ok: true, skipped: true };
+    const reviewUrl = isBrand ? `${baseUrl}/brand/creators/${args.assignmentId}` : `${baseUrl}/admin/review`;
+    const greeting = isBrand ? `Hi ${args.brandContact || "there"},` : "Post review queue:";
+    return await sendEmail({
+      to,
+      subject: `Post to review: ${args.creatorName}, ${args.jobTitle}`,
+      react: PostNeedsReviewEmail({ greeting, creatorName: args.creatorName, jobTitle: args.jobTitle, postUrl: args.postUrl, reviewUrl }),
+      text: `${greeting} ${args.creatorName} added a post on ${args.jobTitle}. Check it is a real new video that follows the brief, then approve or deny it: ${reviewUrl} . The post: ${args.postUrl}`,
+    });
+  } catch {
+    return { ok: false };
+  }
 }
