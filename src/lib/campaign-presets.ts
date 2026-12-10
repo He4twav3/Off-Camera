@@ -38,7 +38,8 @@ export type CampaignPreset = {
 
 export const MEPERSONA: CampaignPreset = {
   key: "mepersona",
-  version: 23,
+  version: 24,
+  // 2026-12-10 (v24): the guide says creators are paid every 30 days once live and verified (it said within 7 days of a statement).
   // 2026-11-14 (v23): the owner moved MePersona to a flat rate agreed with each creator: 2 to 3 Reels a month (up
   // to 5), plus 30% recurring commission through the partner link, and no pay for views. Pay is agreed per creator,
   // the brief says so (no viral rewards), views update once every 24 hours, sign-ups aren't promised on the
@@ -47,14 +48,14 @@ export const MEPERSONA: CampaignPreset = {
   // only replies): a "Who it's for" section, two scripts, and the dashboard tracking line under pay.
   // 2026-11-02: each script ends on the creator's partner link and its discount (lib/affiliate-programs.ts). 2026-10-28:
   // the owner raised the pay on the first 10K views (more for the 1K–10K views most creators get).
-  requested: { version: 23, parts: ["description", "pay", "sample"] },
+  requested: { version: 24, parts: ["description"] },
   label: "MePersona",
   matches: (job) =>
     `${job.title} ${job.about ?? ""}`.toLowerCase().includes("mepersona"),
   about:
     "Answer every comment, in your own voice. MePersona is an AI inbox for creators. It brings your post comments and DMs from Instagram, Facebook, YouTube and more into one place, drafts replies that sound like you, and schedules your posts across platforms. Answering every comment keeps the conversation going, and MePersona makes that possible without living in your apps all day.",
   description:
-    "## Read the full brief\nIt explains what MePersona is and what it does, and has scripts you can use.\n## Pick a script and make it your own\nWatch its example video below. Keep the example's hook and structure, then fill it with your own setup, your own platforms and your own real results, built around MePersona.\n## Your own ideas are welcome\nUnique videos and new formats that work are welcome too.\n## Use MePersona for a few days first\nSo what you show on screen is real: your inbox, your drafted replies, your scheduled posts.\n## How it works\n2 to 3 Reels a month on your own Instagram (up to 5 if you'd like), each paid at the flat rate we agreed with you. You can introduce MePersona however feels natural to you.\n## Get paid monthly\nYour Reels are paid at the end of each month, within 7 days of your statement. You also earn 30% of every subscription through your partner link, every month they stay subscribed. Your videos and earnings are tracked on your dashboard, and views update once every 24 hours.\n### Hooks you can use\n- \"Why aren't more people batching?\"\n- \"Why is your engagement so low?\"\n- \"Small creators, stop doing everything manually.\"\n- \"This feels illegal to know.\"\n- \"Why posting on one platform is holding you back.\"\n- \"Stop relying on one platform to grow. Here's why.\"\n- \"How I post on 5 platforms in 20 minutes a week.\"\n- \"What I'd do if I were starting as a creator today.\"",
+    "## Read the full brief\nIt explains what MePersona is and what it does, and has scripts you can use.\n## Pick a script and make it your own\nWatch its example video below. Keep the example's hook and structure, then fill it with your own setup, your own platforms and your own real results, built around MePersona.\n## Your own ideas are welcome\nUnique videos and new formats that work are welcome too.\n## Use MePersona for a few days first\nSo what you show on screen is real: your inbox, your drafted replies, your scheduled posts.\n## How it works\n2 to 3 Reels a month on your own Instagram (up to 5 if you'd like), each paid at the flat rate we agreed with you. You can introduce MePersona however feels natural to you.\n## Get paid every 30 days\nYou are paid every 30 days, for the Reels you posted in that period, once they are live and verified. The brand funds the payment and we pay you when the brand pays us. You also earn 30% of every subscription through your partner link, every month they stay subscribed. Your videos and earnings are tracked on your dashboard, and views update once every 24 hours.\n### Hooks you can use\n- \"Why aren't more people batching?\"\n- \"Why is your engagement so low?\"\n- \"Small creators, stop doing everything manually.\"\n- \"This feels illegal to know.\"\n- \"Why posting on one platform is holding you back.\"\n- \"Stop relying on one platform to grow. Here's why.\"\n- \"How I post on 5 platforms in 20 minutes a week.\"\n- \"What I'd do if I were starting as a creator today.\"",
   exampleUrls: [
     "https://www.tiktok.com/@dawn_flaherty/video/7595217979986529567",
     "https://www.tiktok.com/@sabrina_ramonov/video/7618606049490111758",

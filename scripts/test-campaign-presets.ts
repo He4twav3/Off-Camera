@@ -27,7 +27,7 @@ if (terms.success) {
   t("a creator without a rate sees no pay yet", describePostTerms(termsFor(terms.data, "a2")).length === 0);
 }
 const steps = parseBriefSteps(MEPERSONA.description);
-t("the brief is 5 steps", steps.map((s) => s.title).join("|") === "Read the full brief|Pick a script and make it your own|Your own ideas are welcome|Use MePersona for a few days first|How it works|Get paid monthly", steps);
+t("the brief is 5 steps", steps.map((s) => s.title).join("|") === "Read the full brief|Pick a script and make it your own|Your own ideas are welcome|Use MePersona for a few days first|How it works|Get paid every 30 days", steps);
 t("every step has text", steps.every((s) => s.text.length > 20));
 t("plain text drops the step marks", !briefPlainText(MEPERSONA.description).includes("##"));
 const sc = parseScripts(MEPERSONA.scripts);
@@ -50,13 +50,13 @@ t("matches the MePersona campaign", presetFor({ title: "Creator campaign", about
 t("doesn't match others", presetFor({ title: "Acme", about: "AI images" }) === null);
 
 const row = presetRow(MEPERSONA, { reviewer: "brand", contract: undefined });
-t("the row records the version", (row.post_terms as { preset?: string }).preset === presetMarker(MEPERSONA) && presetMarker(MEPERSONA) === "mepersona@23");
+t("the row records the version", (row.post_terms as { preset?: string }).preset === presetMarker(MEPERSONA) && presetMarker(MEPERSONA) === "mepersona@24");
 t("the row keeps who reviews", row.post_terms.reviewer === "brand");
 t("the row clears formats", row.formats === null);
 t("creators apply with a sample video", row.sample_required === true);
 t("the sample instructions are set", (row.sample_criteria ?? "").startsWith("Send a short sample video.") && (row.sample_criteria ?? "").includes("recent Reels"));
 const parsedRow = postTermsSchema.safeParse(row.post_terms);
-t("the saved terms keep the version through parsing", parsedRow.success && parsedRow.data.preset === "mepersona@23", parsedRow);
+t("the saved terms keep the version through parsing", parsedRow.success && parsedRow.data.preset === "mepersona@24", parsedRow);
 
 // Getimg runs like MePersona: no pay on the campaign, agreed with each creator; it keeps the contract and who reviews.
 {
