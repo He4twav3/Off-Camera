@@ -65,7 +65,7 @@ export const MEPERSONA_PARTNERS: AffiliateProgram = {
   ],
   say: "Use my link in bio to get 20% off your first 3 months, plus a 7-day free trial.",
   share:
-    "Mention MePersona in your content and share your link in your bio, caption or video description. Tell your audience what they get: 20% off their first 3 months on any plan. Mark it as a paid partnership (#ad or the platform's paid-partnership label).",
+    "Mention MePersona in your content and share your link in your bio, caption or video description. Tell your audience what they get: 20% off their first 3 months on any plan.",
   talkingPoints: [
     "One inbox for fan messages from your connected platforms.",
     "Replies drafted in your own voice, so you can answer more fans without losing your personal touch.",
@@ -124,7 +124,6 @@ export const GETIMG_PARTNERS: OpenAffiliateProgram = {
   ],
   goodToKnow: [
     "Your commission is paid by getimg.ai on its partner platform, not by us.",
-    "Mark each paid post as a paid partnership (#ad or the platform's paid-partnership label).",
   ],
 };
 
