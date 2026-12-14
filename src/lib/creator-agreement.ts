@@ -48,7 +48,7 @@ export function creatorAgreementSections(input: { campaign: string; ratePerVideo
         "Real, original UGC made by you. No AI-generated videos, avatars or personas.",
         "You have the rights to everything in it (music, footage, other people).",
         "Follow the brief and make it in your own voice. Hooks and examples are provided.",
-        "Label each paid post with the platform's paid-partnership label or #ad at the start of the caption.",
+        "Label posts where the law or the platform requires it.",
         "Keep each post public for 90 days. Do not buy followers, views or engagement.",
       ],
     },
