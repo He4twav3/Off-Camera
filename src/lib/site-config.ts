@@ -38,7 +38,7 @@ export const siteConfig = {
   contactEmail: "info@oncameraugc.com",
   tagline: COURSE_PUBLIC ? "Learn the craft. Build the career." : "Brands and creators, paid for results.",
   description: !COURSE_PUBLIC
-    ? "OnCamera connects brands with creators for paid short-form video campaigns. Creators are paid per video plus pay for views, and brands see every video, view and payment in one place."
+    ? "OnCameraUGC connects brands with creators for paid short-form video campaigns. Creators are paid per video plus pay for views, and brands see every video, view and payment in one place."
     : "Real breakdowns of our own videos that reached millions of views, and the repeatable system behind them: hooks, retention, formats, volume, consistency, and iteration. On camera, not showing your face, silent, UGC, demo, or screen recording — the format is flexible, the formula isn't.",
   /**
    * Single source of truth for the course product's name, so it can't

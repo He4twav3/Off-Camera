@@ -160,14 +160,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    siteName: "OnCameraUGC",
+    title: `OnCameraUGC · ${siteConfig.tagline}`,
     description: siteConfig.description,
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: `OnCameraUGC · ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
 };

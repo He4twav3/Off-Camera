@@ -69,7 +69,7 @@ export function renderOgImage({
               color: COLORS.foreground,
             }}
           >
-            OnCamera
+            OnCameraUGC
           </span>
         </div>
 
