@@ -81,8 +81,8 @@ export type Verdict =
  * Does this post count for this creator?
  *   - it must be on one of their own verified accounts on that platform
  *   - it must have gone live after they joined the campaign
- *   - and after THAT account was verified: a post made before the account was connected
- *     can't count, even if it's after joining
+ *   - (TEMPORARILY REMOVED 2026-12-15: it used to also have to be after THAT account was
+ *     verified. Re-add the "posted before you connected that account" check later.)
  */
 export function judgePost({
   reading,
@@ -119,13 +119,6 @@ export function judgePost({
       kind: "rejected",
       reason:
         "This was posted before you joined the campaign, so it can't count.",
-    };
-  }
-  if (posted < new Date(account.verifiedAt).getTime()) {
-    return {
-      kind: "rejected",
-      reason:
-        "This was posted before you connected that account, so it can't count.",
     };
   }
   return { kind: "verified" };

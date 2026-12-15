@@ -47,7 +47,8 @@ t("posted at the very moment of joining counts", judgePost({ reading: { ...ok, p
 // the account has to have been connected before the post went live
 const lateAccount = [{ handle: "mariamakes", verifiedAt: "2026-08-12T00:00:00Z" }];
 const beforeConnect = judgePost({ reading: ok, ownAccounts: lateAccount, joinedAt: joined });
-t("a post made before the account was connected is rejected, even after joining", beforeConnect.kind === "rejected" && /before you connected/.test(beforeConnect.reason), beforeConnect);
+// TEMP 2026-12-15: the "posted before the account was connected" rule is switched off (see post-reading.ts).
+t("a post made before the account was connected now counts (rule switched off for now)", beforeConnect.kind === "verified");
 t("a post made after the account was connected counts", judgePost({ reading: { ...ok, postedAt: "2026-08-13T00:00:00.000Z" }, ownAccounts: lateAccount, joinedAt: joined }).kind === "verified");
 t("only the account that posted it matters", judgePost({ reading: ok, ownAccounts: [{ handle: "mariamakes", verifiedAt: verified }, { handle: "second", verifiedAt: "2026-09-01T00:00:00Z" }], joinedAt: joined }).kind === "verified");
 t("connecting at the very moment of posting counts", judgePost({ reading: ok, ownAccounts: [{ handle: "mariamakes", verifiedAt: ok.postedAt }], joinedAt: joined }).kind === "verified");
