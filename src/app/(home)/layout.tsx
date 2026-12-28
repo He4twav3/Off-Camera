@@ -13,7 +13,7 @@ const geist = Geist({ subsets: ["latin"], display: "swap" });
  */
 export default function HomeLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${geist.className} ko-root relative flex min-h-screen flex-col bg-[#16151a] text-[#edeae4] antialiased`}>
+    <div className={`${geist.className} ko-root relative flex min-h-screen flex-col bg-[#151419] text-[#edeae4] antialiased`}>
       <Nav />
       <main className="flex-1">{children}</main>
       <Footer />
