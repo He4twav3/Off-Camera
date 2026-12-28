@@ -50,7 +50,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="OnCamera — home"
+      aria-label="OnCameraUGC — home"
       className={cn(
         "focus-premium group/logo inline-flex items-center gap-2 rounded-md",
         className
@@ -62,7 +62,7 @@ export function Logo({
       />
       {variant === "full" && (
         <span className="font-stencil text-[1.15rem] leading-none text-foreground">
-          OnCamera
+          OnCameraUGC
         </span>
       )}
     </Link>
