@@ -50,7 +50,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="OnCameraUGC — home"
+      aria-label="oncameraugc — home"
       className={cn(
         "focus-premium group/logo inline-flex items-center gap-2 rounded-md",
         className
@@ -61,8 +61,8 @@ export function Logo({
         className="size-[1.35em] text-foreground/85 transition-colors duration-300 ease-[var(--ease-cinematic)] group-hover/logo:text-foreground"
       />
       {variant === "full" && (
-        <span className="font-stencil text-[1.15rem] leading-none text-foreground">
-          OnCameraUGC
+        <span className="font-stencil text-[1.0625rem] font-semibold leading-none tracking-[-0.02em] text-foreground">
+          oncameraugc
         </span>
       )}
     </Link>

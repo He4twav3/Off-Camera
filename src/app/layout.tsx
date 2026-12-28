@@ -123,9 +123,9 @@ const brand = Fjalla_One({
  * purely a comparison for the one logo instance, not a replacement.
  */
 const stencil = localFont({
-  src: "./fonts/BespokeStencil-Bold.woff2",
+  src: "./fonts/ZalandoSansSemiExpanded-SemiBold.ttf",
   variable: "--font-stencil",
-  weight: "700",
+  weight: "600",
   display: "swap",
 });
 
