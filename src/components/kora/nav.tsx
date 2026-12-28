@@ -19,7 +19,7 @@ export function Nav() {
         aria-label="Main"
         className="grid w-full max-w-[1000px] grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-full border border-white/[0.08] bg-[#1d1c22]/85 py-3.5 pr-6 pl-6 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl"
       >
-        <div className="justify-self-start">
+        <div className="flex items-center justify-self-start">
           {/* just the mark on phones, so the two labels fit on one line */}
           <span className="sm:hidden">
             <Logo variant="compact" />
