@@ -12,7 +12,7 @@ function Brand() {
   return (
     <div className="flex items-center gap-2.5">
       <BrandMark className="size-6" />
-      <span className="font-heading text-base font-semibold text-foreground">OnCamera</span>
+      <span className="font-stencil text-[1.1875rem] font-semibold leading-none tracking-[-0.02em] text-foreground">oncameraugc</span>
       <span className="rounded-md bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">Admin</span>
     </div>
   );
