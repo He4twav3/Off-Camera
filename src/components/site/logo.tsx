@@ -61,7 +61,7 @@ export function Logo({
         className="size-[1.35em] text-foreground/85 transition-colors duration-300 ease-[var(--ease-cinematic)] group-hover/logo:text-foreground"
       />
       {variant === "full" && (
-        <span className="font-stencil text-[1.0625rem] font-semibold leading-none tracking-[-0.02em] text-foreground">
+        <span className="font-stencil text-[1.1875rem] font-semibold leading-none tracking-[-0.02em] text-foreground">
           oncameraugc
         </span>
       )}
