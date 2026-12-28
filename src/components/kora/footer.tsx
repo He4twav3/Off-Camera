@@ -27,7 +27,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            OnCamera is the UGC agency for brands and creators: campaigns, verified accounts and
+            oncameraugc is the UGC agency for brands and creators: campaigns, verified accounts and
             tracked results.
           </p>
         </div>
@@ -48,7 +48,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/[0.07]">
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-3 px-6 py-6 text-[0.7rem] font-bold tracking-[0.18em] uppercase">
-          <span>© {new Date().getFullYear()} OnCamera</span>
+          <span>© {new Date().getFullYear()} oncameraugc</span>
           <span className="flex gap-6">
             <Link href="/terms" className="transition-colors hover:text-white">Terms</Link>
             <Link href="/privacy" className="transition-colors hover:text-white">Privacy</Link>

@@ -14,7 +14,7 @@ import { siteConfig } from "@/lib/site-config";
 import { HeroDemo } from "@/components/kora/hero-demo";
 
 export const metadata: Metadata = {
-  title: { absolute: "OnCamera · Your UGC work, all in one place" },
+  title: { absolute: "oncameraugc · Your UGC work, all in one place" },
   description:
     "Apply to brand campaigns, submit your posts and follow your views and earnings in one dashboard. Free to join.",
   alternates: { canonical: "/" },
@@ -49,15 +49,15 @@ export default function CreatorsPage() {
         "@type": "WebSite",
         "@id": `${siteConfig.url}/#website`,
         url: siteConfig.url,
-        name: "OnCamera",
-        alternateName: ["oncameraugc", "OnCamera UGC", "On Camera"],
+        name: "oncameraugc",
+        alternateName: ["OnCamera", "OnCamera UGC", "On Camera"],
       },
       {
         "@type": "Organization",
         "@id": `${siteConfig.url}/#organization`,
         url: siteConfig.url,
-        name: "OnCamera",
-        alternateName: "oncameraugc",
+        name: "oncameraugc",
+        alternateName: "OnCamera",
       },
     ],
   };
