@@ -18,9 +18,9 @@ const SIDEBAR = [
 type Label = (typeof SIDEBAR)[number]["label"];
 
 const CAMPAIGNS: [string, string, string, "good" | "accent" | "neutral"][] = [
-  ["Summer launch", "TikTok · 6 videos", "Active", "good"],
-  ["Product drop", "Instagram · 4 reels", "Reviewing applicants", "accent"],
-  ["Spring refresh", "YouTube Shorts · 3 videos", "Finished", "neutral"],
+  ["Getimg", "TikTok · 20 videos", "Active", "good"],
+  ["MePersona", "Instagram · 10 reels", "Reviewing applicants", "accent"],
+  ["Orbits", "YouTube Shorts · 4 videos", "Finished", "neutral"],
 ];
 
 const RESULTS = [

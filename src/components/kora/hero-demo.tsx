@@ -74,9 +74,9 @@ function Analytics() {
 }
 
 const CAMPAIGNS: [string, string, string, "good" | "accent"][] = [
-  ["Luma Skincare", "TikTok · 3 videos", "Active", "good"],
-  ["Fieldhouse Coffee", "Instagram · 2 reels", "Post submitted", "accent"],
-  ["Brightside Tea", "YouTube Shorts · 1 video", "Active", "good"],
+  ["Getimg", "TikTok · 3 videos", "Active", "good"],
+  ["MePersona", "Instagram · 2 reels", "Post submitted", "accent"],
+  ["Orbits", "YouTube Shorts · 1 video", "Active", "good"],
 ];
 
 function Campaigns() {
@@ -99,11 +99,11 @@ function Campaigns() {
 }
 
 const PAYMENTS: [string, string, number, boolean][] = [
-  ["Luma Skincare", "Jun 24", 1240, true],
-  ["Fieldhouse Coffee", "Jun 18", 1200, false],
-  ["Brightside Tea", "Jun 10", 850, true],
-  ["Oak & Ember", "Jun 6", 647, false],
-  ["Pale Moon Beauty", "Jun 2", 488, true],
+  ["Getimg", "Jun 24", 1240, true],
+  ["MePersona", "Jun 18", 1200, false],
+  ["Orbits", "Jun 10", 850, true],
+  ["Getimg", "Jun 6", 647, false],
+  ["MePersona", "Jun 2", 488, true],
 ];
 
 function Earnings() {
@@ -112,7 +112,7 @@ function Earnings() {
       <PanelHead title="Earnings" right={<Chip>$2,578 earned</Chip>} />
       <ul className="flex flex-col gap-2">
         {PAYMENTS.map(([name, date, amount, paid]) => (
-          <Row key={name}>
+          <Row key={`${name}-${date}`}>
             <span>
               <span className="font-semibold">{name}</span>
               <span className="block text-xs text-[#a39e98]">{date}</span>
@@ -130,9 +130,9 @@ function Earnings() {
 
 /** [from, text] — "them" is the brand, "me" is the creator. */
 const CHAT: ["them" | "me", string][] = [
-  ["them", "Hi! Loved your skincare video 💕"],
+  ["them", "Hi! Loved your tool demo video"],
   ["me", "Thank you! So glad it performed well"],
-  ["them", "Would you do 3 more for our summer launch?"],
+  ["them", "Would you do 3 more for our next launch?"],
 ];
 
 function Messages() {
@@ -148,9 +148,9 @@ function Messages() {
   return (
     <>
       <div className="mb-4 flex items-center gap-3 border-b border-white/[0.07] pb-4">
-        <span className="grid size-9 place-items-center rounded-full bg-[#ac0216]/15 text-sm font-bold text-[#e0556a]">L</span>
+        <span className="grid size-9 place-items-center rounded-full bg-[#ac0216]/15 text-sm font-bold text-[#e0556a]">G</span>
         <span>
-          <span className="block font-semibold leading-tight">Luma Skincare</span>
+          <span className="block font-semibold leading-tight">Getimg</span>
           <span className="text-xs text-emerald-300">● online</span>
         </span>
       </div>
