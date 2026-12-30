@@ -327,6 +327,19 @@ export default async function JobDetailPage(props: {
         Browse more campaigns
       </Button>
     );
+  } else if (!(handles ?? []).some((h) => h.verified_at)) {
+    // Your views are counted on your own accounts, so one has to be connected first.
+    intro = "Connect and verify one of your accounts first. Then come back to this page and press Apply: connecting an account does not apply for you.";
+    cta = (
+      <Button
+        size="lg"
+        className="w-full"
+        nativeButton={false}
+        render={<Link href="/dashboard/account/accounts" />}
+      >
+        Connect an account first
+      </Button>
+    );
   } else if (job.sample_required) {
     // Applying is one click: no waiting for profile approval and no sample video.
     // We admit creators by hand right after (accepting also approves the profile).

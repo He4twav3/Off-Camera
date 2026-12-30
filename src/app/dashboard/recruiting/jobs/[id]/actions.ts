@@ -61,6 +61,19 @@ export async function applyToJobAction(
     return { error: "Your profile isn't eligible right now. Get in touch if you think that's a mistake." };
   }
 
+  // Views are counted on the creator's own account, so one has to be connected and
+  // verified before they can apply (same rule as joining a campaign).
+  const { count: verifiedHandles } = await supabase
+    .from("applicant_handles")
+    .select("id", { count: "exact", head: true })
+    .eq("applicant_id", applicant.id)
+    .not("verified_at", "is", null);
+  if (!verifiedHandles) {
+    return {
+      error: "Connect and verify one of your accounts first. Open Account, then Accounts.",
+    };
+  }
+
   // Don't let people apply to something that's already gone.
   const { data: job } = await supabase
     .from("jobs")
